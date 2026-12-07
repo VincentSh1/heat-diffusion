@@ -1,0 +1,61 @@
+RUN strong cpu 16 ranks 8192 x 4096
+Mode=cpu ranks=16 grid=8192x4096 steps=100 cells=33554432
+Loop 1.364786338 s; compute 0.900858861 s; MPI halo 0.463889697 s; GPU halo transfer 0.000000000 s (slowest loop rank 8)
+GPU setup 0.000000000 s; final download 0.000000000 s; MPI I/O write 0.153943816 s; read 0.010240930 s
+Sum=314572801.955 L2Squared=25998554625 WeightedSum=156972696762 serial_max_error=-1
+RESULT,cpu,16,8192,4096,100,1.364786338,0.900858861,0.463889697,0.000000000,0.000000000,0.000000000,0.153943816,0.010240930,831.472176,12498.865231,314572801.955,25998554625,156972696762,-1,SUCCESS
+SUCCESS
+RUN strong gpu 16 ranks 8192 x 4096
+GPU_MAPPING rank=6 node=dcs173 device=2
+GPU_MAPPING rank=5 node=dcs173 device=1
+GPU_MAPPING rank=4 node=dcs173 device=0
+GPU_MAPPING rank=7 node=dcs173 device=3
+GPU_MAPPING rank=8 node=dcs179 device=0
+GPU_MAPPING rank=11 node=dcs179 device=3
+GPU_MAPPING rank=9 node=dcs179 device=1
+GPU_MAPPING rank=10 node=dcs179 device=2
+GPU_MAPPING rank=0 node=dcs163 device=0
+GPU_MAPPING rank=1 node=dcs163 device=1
+GPU_MAPPING rank=3 node=dcs163 device=3
+GPU_MAPPING rank=2 node=dcs163 device=2
+GPU_MAPPING rank=14 node=dcs198 device=2
+GPU_MAPPING rank=15 node=dcs198 device=3
+GPU_MAPPING rank=13 node=dcs198 device=1
+GPU_MAPPING rank=12 node=dcs198 device=0
+Mode=gpu ranks=16 grid=8192x4096 steps=100 cells=33554432
+Loop 0.018980279 s; compute 0.004943117 s; MPI halo 0.003967006 s; GPU halo transfer 0.010047209 s (slowest loop rank 1)
+GPU setup 0.614459225 s; final download 0.000866559 s; MPI I/O write 0.134562582 s; read 0.010339273 s
+Sum=314572802.662 L2Squared=25998554732 WeightedSum=156972697114 serial_max_error=-1
+RESULT,gpu,16,8192,4096,100,0.018980279,0.004943117,0.003967006,0.010047209,0.614459225,0.000866559,0.134562582,0.010339273,951.230261,12379.980158,314572802.662,25998554732,156972697114,-1,SUCCESS
+SUCCESS
+RUN weak cpu 16 ranks 16384 x 4096
+Mode=cpu ranks=16 grid=16384x4096 steps=100 cells=67108864
+Loop 2.573658113 s; compute 2.055194811 s; MPI halo 0.518406490 s; GPU halo transfer 0.000000000 s (slowest loop rank 1)
+GPU setup 0.000000000 s; final download 0.000000000 s; MPI I/O write 0.136245844 s; read 0.016314260 s
+Sum=629145603.289 L2Squared=52068793784.9 WeightedSum=313942856924 serial_max_error=-1
+RESULT,cpu,16,16384,4096,100,2.573658113,2.055194811,0.518406490,0.000000000,0.000000000,0.000000000,0.136245844,0.016314260,1878.956399,15691.793785,629145603.289,52068793784.9,313942856924,-1,SUCCESS
+SUCCESS
+RUN weak gpu 16 ranks 16384 x 4096
+GPU_MAPPING rank=7 node=dcs173 device=3
+GPU_MAPPING rank=6 node=dcs173 device=2
+GPU_MAPPING rank=5 node=dcs173 device=1
+GPU_MAPPING rank=4 node=dcs173 device=0
+GPU_MAPPING rank=8 node=dcs179 device=0
+GPU_MAPPING rank=9 node=dcs179 device=1
+GPU_MAPPING rank=11 node=dcs179 device=3
+GPU_MAPPING rank=10 node=dcs179 device=2
+GPU_MAPPING rank=3 node=dcs163 device=3
+GPU_MAPPING rank=2 node=dcs163 device=2
+GPU_MAPPING rank=12 node=dcs198 device=0
+GPU_MAPPING rank=1 node=dcs163 device=1
+GPU_MAPPING rank=0 node=dcs163 device=0
+GPU_MAPPING rank=13 node=dcs198 device=1
+GPU_MAPPING rank=14 node=dcs198 device=2
+GPU_MAPPING rank=15 node=dcs198 device=3
+Mode=gpu ranks=16 grid=16384x4096 steps=100 cells=67108864
+Loop 0.021481338 s; compute 0.006730207 s; MPI halo 0.006691293 s; GPU halo transfer 0.008039523 s (slowest loop rank 8)
+GPU setup 0.623479578 s; final download 0.001858254 s; MPI I/O write 0.123162838 s; read 0.016506246 s
+Sum=629145604.3 L2Squared=52068793949.4 WeightedSum=313942857428 serial_max_error=-1
+RESULT,gpu,16,16384,4096,100,0.021481338,0.006730207,0.006691293,0.008039523,0.623479578,0.001858254,0.123162838,0.016506246,2078.549052,15509.280459,629145604.3,52068793949.4,313942857428,-1,SUCCESS
+SUCCESS
+All scaling runs finished. heat-results-4960058.csv
